@@ -24,7 +24,7 @@ The simulator currently uses a CLI. A button-based control surface may come late
 
 Implemented:
 
-- Root CMake-based C++20 project with `CanSim` and `CanDisplay` subprojects
+- Root CMake project with C++20 `CanSim` and `CanDisplay` subprojects and a portable C99 display decoder core
 - `CanFrame` and `VehicleState` types
 - CAN frame encoding for IDs `0x100`, `0x101`, `0x102`, `0x103`, and `0x700`
 - CLI scenarios: `idle`, `cruise`, `braking`
@@ -39,7 +39,7 @@ Implemented:
 - Timed repeated sending with per-message periods loaded from `CanSim/config/can-signals.yaml`
 - Fixed-period timing override with `--period-ms`
 - Testable `CanScheduler` module
-- Host-testable `CanDisplay` CAN decoder and telemetry state
+- Host-testable C99 `CanDisplay` CAN decoder and fixed-point telemetry state, with a C++ compatibility wrapper
 - Unit tests, display decoder tests, formatting checks, and CLI smoke tests through CTest
 - GitHub Actions CI with Linux `vcan0` SocketCAN smoke test
 - README and architecture docs
@@ -68,7 +68,8 @@ Not implemented yet:
 - `CanSim/src/can_output_factory.cpp`: creates selected output backend
 - `CanSim/tests/`: simulator unit and smoke tests
 - `CanDisplay/include/candisplay/`: display-side frame and telemetry types
-- `CanDisplay/src/can_decoder.cpp`: display-side decoder for simulator CAN frames
+- `CanDisplay/include/candisplay/candisplay_decode.h` and `CanDisplay/src/candisplay_decode.c`: portable C decoder and telemetry API for simulator CAN frames
+- `CanDisplay/src/can_decoder.cpp`: C++ decoder compatibility wrapper
 - `CanDisplay/tests/`: display-side unit tests
 - `CanSim/README.md` and `CanDisplay/README.md`: subproject documentation
 - `.github/workflows/ci.yml`: GitHub Actions CI

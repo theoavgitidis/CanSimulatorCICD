@@ -39,8 +39,8 @@ Last updated: 2026-10-02
 
 ## CanDisplay Firmware
 
-- [ ] Add an ESP32 TWAI adapter that converts received frames to `candisplay::CanFrameView`.
-- [ ] Add a display renderer interface that consumes `candisplay::TelemetryState`.
+- [ ] Add an ESP32 TWAI adapter that converts received frames to `CanDisplayFrame` for the C decoder.
+- [ ] Add a display renderer interface that consumes `CanDisplayTelemetryState` (the C++ compatibility wrapper remains available for host code).
 - [ ] Generate or share display decoder constants from `CanSim/config/can-signals.yaml`.
 - [ ] Add stale-data handling for missing CAN frames.
 

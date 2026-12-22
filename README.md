@@ -38,7 +38,7 @@ Display
 | Path | Purpose |
 | --- | --- |
 | `CanSim/` | Simulator CLI, CAN encoding, signal map, output adapters, and simulator tests. |
-| `CanDisplay/` | Display-side receiver code, starting with a hardware-independent CAN decoder. |
+| `CanDisplay/` | Display-side receiver code with a portable C99 CAN decoder and C++ compatibility API. |
 | `docs/hardware/` | ESP32-S3, CAN transceiver, wiring, and bench test notes. |
 | `docs/plannedArchitectures/` | Architecture and CI/CD planning diagrams. |
 | `.github/workflows/ci.yml` | GitHub Actions build, test, format, and SocketCAN smoke workflow. |
