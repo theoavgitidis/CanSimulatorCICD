@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cppcheck_version": "2.23.0",
+  "evidence": {
+    "commit": "dde3624267b059345cd5e77658e398a70d935793",
+    "github_actions_run": "51030423235",
+    "report_sha256": "5c71be612eae6c9d7975f624bbe9c1ca18bfd04ae5486ce6fa045507e707f44e",
+    "summary": "Zero production or unknown non-information/MISRA diagnostics in the 119-diagnostic report."
+  },
+  "allowed_findings": []
+}

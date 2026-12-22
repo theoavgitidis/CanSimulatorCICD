@@ -98,6 +98,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Test analysis command
         shell: bash
@@ -122,6 +123,22 @@ jobs:
             --addon "$RUNNER_TEMP/cppcheck-src/addons/misra.py" \
             --report "$GITHUB_WORKSPACE/build/misra-report.xml"
           test -s "$GITHUB_WORKSPACE/build/misra-report.xml"
+
+      - name: Check MISRA baseline
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            test -n "$BASE_SHA"
+            git cat-file -e "$BASE_SHA^{commit}"
+            if git cat-file -e "$BASE_SHA:docs/misra/baseline.json" 2>/dev/null; then
+              git show "$BASE_SHA:docs/misra/baseline.json" > "$RUNNER_TEMP/reviewed-misra-baseline.json"
+              python3 -B tools/check_misra_baseline.py --report "$GITHUB_WORKSPACE/build/misra-report.xml" --baseline "$RUNNER_TEMP/reviewed-misra-baseline.json"
+            else
+              python3 -B tools/check_misra_baseline.py --report "$GITHUB_WORKSPACE/build/misra-report.xml" --require-empty-baseline
+            fi
+          fi
+          python3 -B tools/check_misra_baseline.py --report "$GITHUB_WORKSPACE/build/misra-report.xml"
 
       - name: Upload MISRA analysis
         if: ${{ !cancelled() }}
