@@ -71,6 +71,7 @@ Not implemented yet:
 - `CanDisplay/include/candisplay/candisplay_decode.h` and `CanDisplay/src/candisplay_decode.c`: portable C decoder and telemetry API for simulator CAN frames
 - `CanDisplay/src/can_decoder.cpp`: C++ decoder compatibility wrapper
 - `CanDisplay/tests/`: display-side unit tests
+- [`docs/misra/run-analysis.md`](docs/misra/run-analysis.md): pinned host analysis command and setup
 - `CanSim/README.md` and `CanDisplay/README.md`: subproject documentation
 - `.github/workflows/ci.yml`: GitHub Actions CI
 - `docs/plannedArchitectures/`: architecture notes and diagrams
