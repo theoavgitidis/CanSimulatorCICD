@@ -41,7 +41,7 @@ Implemented:
 - Testable `CanScheduler` module
 - Host-testable C99 `CanDisplay` CAN decoder and fixed-point telemetry state, with a C++ compatibility wrapper
 - Unit tests, display decoder tests, a YAML encoder-to-display integration test, formatting checks, and CLI smoke tests through CTest
-- GitHub Actions CI with Linux `vcan0` SocketCAN smoke test and a separate pinned MISRA analysis job
+- GitHub Actions CI with Linux `vcan0` SocketCAN smoke test, a separate pinned MISRA analysis job, and test/analysis artifacts (see `docs/misra/run-analysis.md`)
 - README and architecture docs
 
 Not implemented yet:
