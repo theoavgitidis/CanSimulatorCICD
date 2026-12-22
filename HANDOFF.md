@@ -40,7 +40,7 @@ Implemented:
 - Fixed-period timing override with `--period-ms`
 - Testable `CanScheduler` module
 - Host-testable C99 `CanDisplay` CAN decoder and fixed-point telemetry state, with a C++ compatibility wrapper
-- Unit tests, display decoder tests, formatting checks, and CLI smoke tests through CTest
+- Unit tests, display decoder tests, a YAML encoder-to-display integration test, formatting checks, and CLI smoke tests through CTest
 - GitHub Actions CI with Linux `vcan0` SocketCAN smoke test
 - README and architecture docs
 

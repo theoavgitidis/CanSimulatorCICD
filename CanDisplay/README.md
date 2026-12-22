@@ -12,6 +12,7 @@ The decoder core is hardware-independent C99, with a C++ compatibility API for t
 | `include/candisplay/candisplay_decode.h`, `src/candisplay_decode.c` | Portable C99 decoder and fixed-point telemetry API. |
 | `src/can_decoder.cpp` | C++ compatibility adapter. |
 | `tests/candisplay_decode_test.c`, `tests/can_decoder_test.cpp` | C core and C++ compatibility decoder tests. |
+| `tests/can_contract_test.cpp` | Host integration test for the YAML encoder and both display decoders, built with CanSim. |
 | `CMakeLists.txt` | Display-side library, test target, warnings, and format check. |
 
 ## Current API

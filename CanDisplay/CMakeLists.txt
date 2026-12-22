@@ -17,6 +17,7 @@ set(CANDISPLAY_FORMAT_FILES
     include/candisplay/telemetry_state.hpp
     src/can_decoder.cpp
     tests/candisplay_decode_test.c
+    tests/can_contract_test.cpp
     tests/can_decoder_test.cpp
 )
 
@@ -46,6 +47,12 @@ add_executable(candisplay_c_decoder_tests tests/candisplay_decode_test.c)
 target_link_libraries(candisplay_c_decoder_tests PRIVATE candisplay_decode)
 add_test(NAME candisplay_c_decoder_tests COMMAND candisplay_c_decoder_tests)
 
+if(TARGET cansim_core)
+    add_executable(candisplay_contract_tests tests/can_contract_test.cpp)
+    target_link_libraries(candisplay_contract_tests PRIVATE cansim_core candisplay_core)
+    add_test(NAME candisplay_contract_tests COMMAND candisplay_contract_tests
+        "${CMAKE_CURRENT_SOURCE_DIR}/../CanSim/config/can-signals.yaml")
+endif()
 find_program(CLANG_FORMAT_EXECUTABLE NAMES clang-format)
 if(CLANG_FORMAT_EXECUTABLE)
     add_custom_target(candisplay_format
@@ -74,3 +81,7 @@ candisplay_enable_warnings(candisplay_core)
 candisplay_enable_warnings(candisplay_decoder_tests)
 candisplay_enable_warnings(candisplay_decode)
 candisplay_enable_warnings(candisplay_c_decoder_tests)
+
+if(TARGET candisplay_contract_tests)
+    candisplay_enable_warnings(candisplay_contract_tests)
+endif()
