@@ -71,3 +71,33 @@ jobs:
           grep -q "vcan0.*102" candump.log
           grep -q "vcan0.*103" candump.log
           grep -q "vcan0.*700" candump.log
+
+  misra-analysis:
+    name: MISRA C analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Test analysis command
+        run: python3 -B -m unittest discover -s tools -v
+
+      - name: Build pinned Cppcheck
+        run: |
+          git -c core.autocrlf=false clone --depth 1 --branch 2.23.0 https://github.com/cppcheck-opensource/cppcheck.git "$RUNNER_TEMP/cppcheck-src"
+          test "$(git -C "$RUNNER_TEMP/cppcheck-src" rev-parse HEAD)" = a49ebecab666e1a8db3341277cb72edaff372d60
+          cmake -S "$RUNNER_TEMP/cppcheck-src" -B "$RUNNER_TEMP/cppcheck-build" -DCMAKE_BUILD_TYPE=Release -DBUILD_GUI=OFF -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/cppcheck-install"
+          cmake --build "$RUNNER_TEMP/cppcheck-build" --parallel 2
+          cmake --install "$RUNNER_TEMP/cppcheck-build"
+
+      - name: Run MISRA analysis
+        run: |
+          python3 tools/run_misra.py \
+            --cppcheck "$RUNNER_TEMP/cppcheck-install/bin/cppcheck" \
+            --addon "$RUNNER_TEMP/cppcheck-src/addons/misra.py" \
+            --report "$GITHUB_WORKSPACE/build/misra-report.xml"
