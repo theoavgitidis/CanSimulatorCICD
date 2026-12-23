@@ -1,10 +1,10 @@
 # ESP32-S3 SN65HVD230 CAN Receiver Node
 
-Last updated: 2026-10-02
+Last updated: 2026-12-23
 
 ## Status
 
-Selected hardware target, pending bench validation.
+Raw CAN receive bench validation passed on 2026-12-23 using an ESP32-S3 N16R8, Waveshare SN65HVD230, and DSD TECH SH-C31A at 500 kbit/s. The separate [TWAI bench probe](../../CanDisplay/bench/twai-receive-probe/README.md) records the setup and observed frames; decoder integration remains future firmware work.
 
 This page documents the microcontroller side of the project: the hardware that will listen to CAN frames produced by `CanSim`, then later drive the `CanDisplay` ESP32/display firmware.
 

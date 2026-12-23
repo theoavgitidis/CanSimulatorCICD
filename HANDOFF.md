@@ -43,6 +43,7 @@ Implemented:
 - Unit tests, display decoder tests, a YAML encoder-to-display integration test, formatting checks, and CLI smoke tests through CTest
 - GitHub Actions CI with Linux `vcan0` SocketCAN smoke test, a separate pinned MISRA analysis job, test/analysis artifacts, and an empty production MISRA baseline gate (see `docs/misra/run-analysis.md`)
 - README and architecture docs
+- Raw physical CAN bench validation on 2026-12-23 using the separate [TWAI receive probe](CanDisplay/bench/twai-receive-probe/README.md): five CanSim frames received byte-for-byte at 500 kbit/s
 
 Not implemented yet:
 
@@ -50,7 +51,7 @@ Not implemented yet:
 - `--print-state`
 - ESP32-S3 TWAI receive adapter
 - Display renderer implementation
-- Real hardware USB-CAN validation
+- ESP32 decoder integration and display validation on real hardware
 - Button-based control surface
 
 ## Important Files
