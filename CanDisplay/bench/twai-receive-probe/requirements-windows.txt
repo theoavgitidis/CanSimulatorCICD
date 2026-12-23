@@ -1,0 +1,4 @@
+python-can[gs-usb]==4.7.0
+gs-usb==0.3.1
+libusb-package==1.0.30.0
+pyserial==3.5
